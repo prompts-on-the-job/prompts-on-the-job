@@ -17,7 +17,7 @@ kik-prompts = { timestamp = "0001-01-01T00:00:00Z", span = "PT1M" }
 prompts = { timestamp = "0001-01-01T00:00:00Z", span = "PT1M" }
 
 [manifest]
-overrides = [{ name = "kik-os", extras = ["django", "project"], git = "https://github.com/cornae/kik-os.git?rev=v0.52.0" }]
+overrides = [{ name = "kik-os", extras = ["django", "project"], git = "https://github.com/cornae/kik-os.git?rev=v0.57.0" }]
 
 [[package]]
 name = "asgiref"
@@ -525,7 +525,7 @@ wheels = [
 
 [[package]]
 name = "kik-oidc"
-version = "0.4.0"
+version = "0.5.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "authlib" },
@@ -533,15 +533,15 @@ dependencies = [
     { name = "kik-os", extra = ["django", "project"] },
     { name = "requests" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/b1/c7/672f2fc65bd2d1c0c70e6f12543ac4bc71218e65e9aec951396cbfbb513e/kik_oidc-0.4.0.tar.gz", hash = "sha256:2a5144eaed39448958fc967d061a7c7ba595fd5550e3fa8d6c48b41c40ca89f7", size = 15383, upload-time = "2026-12-09T22:05:28.807Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/44/78/28d544eacc052162e675dd582bde486aad252e78400f14675a33cecc6ce1/kik_oidc-0.5.0.tar.gz", hash = "sha256:75dc4bedff68509f136495c34f1161043618ee10d8ea8b855ae5b85ac4de667c", size = 16449, upload-time = "2026-12-16T12:39:18.941Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/85/49/87f7279bc6cede2bbfd9b65b460a46190493c559902722de2238b9bec7c4/kik_oidc-0.4.0-py3-none-any.whl", hash = "sha256:c877b38e8005b8291cb0caa0cb31124bb40a468a9464a6d2a2bcbf46dbd7a1e0", size = 21067, upload-time = "2026-12-09T22:05:27.905Z" },
+    { url = "https://files.pythonhosted.org/packages/eb/9f/261fee3aee16ae855b82a4306956b8b01a00537914ea0136b9461c426d34/kik_oidc-0.5.0-py3-none-any.whl", hash = "sha256:f14def7a87a350ef29826c781abe1a692b425502ee54271f912f8a5644727efd", size = 22151, upload-time = "2026-12-16T12:39:17.695Z" },
 ]
 
 [[package]]
 name = "kik-os"
-version = "0.52.0"
-source = { git = "https://github.com/cornae/kik-os.git?rev=v0.52.0#d1da25442bba52290e71bdf5047b27873a4524c6" }
+version = "0.57.0"
+source = { git = "https://github.com/cornae/kik-os.git?rev=v0.57.0#5210ddeb877c05df27b5c5e99472b463374ed1e6" }
 
 [package.optional-dependencies]
 django = [
@@ -573,8 +573,8 @@ project = [
 
 [[package]]
 name = "kik-prompts"
-version = "0.1.0"
-source = { git = "https://github.com/cornae/kik-prompts.git?rev=eccea77116209b3527b5c1d6d148d525867c41ec#eccea77116209b3527b5c1d6d148d525867c41ec" }
+version = "0.2.0"
+source = { git = "https://github.com/cornae/kik-prompts.git?rev=v0.2.0#c2094cc34006320d127501bef948f0f8db9f9ddf" }
 dependencies = [
     { name = "kik-os", extra = ["django", "project"] },
     { name = "pgvector" },
@@ -723,8 +723,8 @@ wheels = [
 
 [[package]]
 name = "patterns"
-version = "0.3.103"
-source = { git = "https://github.com/cornae/patterns.git?rev=v0.3.103#ebebcb328c27204b5e6ce33e5fd17a02e36e7fd2" }
+version = "0.3.127"
+source = { git = "https://github.com/cornae/patterns.git?rev=v0.3.127#30baf9cb2868f44395fb8292499c7c38e09c6760" }
 
 [[package]]
 name = "pgvector"
@@ -813,10 +813,10 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "kik-oidc", specifier = "==0.4.0" },
-    { name = "kik-os", extras = ["project"], git = "https://github.com/cornae/kik-os.git?rev=v0.52.0" },
-    { name = "kik-prompts", git = "https://github.com/cornae/kik-prompts.git?rev=eccea77116209b3527b5c1d6d148d525867c41ec" },
-    { name = "patterns", git = "https://github.com/cornae/patterns.git?rev=v0.3.103" },
+    { name = "kik-oidc", specifier = "==0.5.0" },
+    { name = "kik-os", extras = ["project"], git = "https://github.com/cornae/kik-os.git?rev=v0.57.0" },
+    { name = "kik-prompts", git = "https://github.com/cornae/kik-prompts.git?rev=v0.2.0" },
+    { name = "patterns", git = "https://github.com/cornae/patterns.git?rev=v0.3.127" },
     { name = "pyyaml", specifier = ">=6" },
 ]
 
