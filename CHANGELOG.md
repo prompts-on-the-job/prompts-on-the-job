@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.11.0](https://github.com/simplonbv/prompts-on-the-job/compare/v0.10.0...v0.11.0) (2026-12-16)
+
+
+### Features
+
+* Upgrade kik-os 0.57.0, kik-prompts 0.2.0, kik-oidc 0.5.0 and patterns 0.3.127 ([#68](https://github.com/simplonbv/prompts-on-the-job/issues/68)) ([d03e489](https://github.com/simplonbv/prompts-on-the-job/commit/d03e4892596bfdde91cc3d6a0e4a5e4500dbaba6))
+
+
+### Bug Fixes
+
+* **compose:** use a network of its own and route only this project ([#67](https://github.com/simplonbv/prompts-on-the-job/issues/67)) ([5907710](https://github.com/simplonbv/prompts-on-the-job/commit/59077100c17fddcce24dca575767ea686fe9ae2d))
+
 ## [0.10.0](https://github.com/simplonbv/prompts-on-the-job/compare/v0.9.0...v0.10.0) (2026-12-09)
 
 
