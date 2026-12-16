@@ -34,6 +34,11 @@ services:
       # - "--api.insecure=true"
       - "--api.dashboard=true"
       - "--providers.docker=true"
+      # Only this installation's containers, on its own network: other
+      # compose projects on the same Docker (a LibreChat beside it) are not
+      # routed.
+      - "--providers.docker.exposedbydefault=false"
+      - "--providers.docker.network=potj"
       - "--entrypoints.web.address=:8000"
     ports:
       - "8000:8000"
@@ -135,6 +140,12 @@ services:
       setup: {condition: service_completed_successfully}
       embeddings: {condition: service_healthy}
 
+
+# A network of its own, named, so it never mixes with another project's
+# (a LibreChat with its own Postgres and Redis on the same Docker).
+networks:
+  default:
+    name: potj
 
 secrets:
   github_token:
