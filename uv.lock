@@ -723,8 +723,8 @@ wheels = [
 
 [[package]]
 name = "patterns"
-version = "0.3.103"
-source = { git = "https://github.com/cornae/patterns.git?rev=v0.3.103#ebebcb328c27204b5e6ce33e5fd17a02e36e7fd2" }
+version = "0.3.127"
+source = { git = "https://github.com/cornae/patterns.git?rev=v0.3.127#30baf9cb2868f44395fb8292499c7c38e09c6760" }
 
 [[package]]
 name = "pgvector"
@@ -816,7 +816,7 @@ requires-dist = [
     { name = "kik-oidc", specifier = "==0.5.0" },
     { name = "kik-os", extras = ["project"], git = "https://github.com/cornae/kik-os.git?rev=v0.57.0" },
     { name = "kik-prompts", git = "https://github.com/cornae/kik-prompts.git?rev=v0.2.0" },
-    { name = "patterns", git = "https://github.com/cornae/patterns.git?rev=v0.3.103" },
+    { name = "patterns", git = "https://github.com/cornae/patterns.git?rev=v0.3.127" },
     { name = "pyyaml", specifier = ">=6" },
 ]
 
