@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.1](https://github.com/simplonbv/prompts-on-the-job/compare/v0.12.0...v0.12.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* read PROMPTS_MCP_REDIS_URL from the environment ([#73](https://github.com/simplonbv/prompts-on-the-job/issues/73)) ([63b16f9](https://github.com/simplonbv/prompts-on-the-job/commit/63b16f97e955f27bbbda0e76875e8d2a6d916c00))
+
 ## [0.12.0](https://github.com/simplonbv/prompts-on-the-job/compare/v0.11.0...v0.12.0) (2026-12-17)
 
 
