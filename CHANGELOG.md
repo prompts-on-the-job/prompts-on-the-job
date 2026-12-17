@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.0](https://github.com/simplonbv/prompts-on-the-job/compare/v0.11.0...v0.12.0) (2026-12-17)
+
+
+### Features
+
+* Upgrade kik-os 0.66.3, kik-prompts 0.8.5 and patterns 0.3.137 ([#71](https://github.com/simplonbv/prompts-on-the-job/issues/71)) ([845d39e](https://github.com/simplonbv/prompts-on-the-job/commit/845d39e1d4b0b046db6c441e5a66e617d774ec23))
+
 ## [0.11.0](https://github.com/simplonbv/prompts-on-the-job/compare/v0.10.0...v0.11.0) (2026-12-16)
 
 
