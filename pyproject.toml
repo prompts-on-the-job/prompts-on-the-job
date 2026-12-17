@@ -21,7 +21,7 @@ testpaths = ["tests"]
 
 [tool.uv]
 exclude-newer = "7 days"
-exclude-newer-package = { "kik-os" = "1 minute", "kik-prompts" = "1 minute", "kik-oidc" = "1 minute", "prompts" = "1 minute" }
+exclude-newer-package = { "kik-os" = "1 minute", "kik-prompts" = "1 minute", "kik-oidc" = "1 minute", "prompts" = "1 minute", "uv-build" = "1 minute" }
 # kik-oidc pins its own (older) kik-os rev; use the one from the sources
 # below for everything. Keep this in step with the kik-os rev.
 override-dependencies = [
