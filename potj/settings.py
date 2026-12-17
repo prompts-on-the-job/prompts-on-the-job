@@ -24,6 +24,11 @@ if _styles_dir := os.environ.get("KIK_STYLES_DIR", "").strip():
 # prompts/embeddings.py). Empty: a search looks at the words only.
 PROMPTS_EMBEDDING_URL = os.environ.get("PROMPTS_EMBEDDING_URL", "").strip()
 
+# The Redis the MCP server (potj-mcp) counts prompt_get calls in;
+# sync_mcp_accesses (kik-prompts) adds those counts to the prompts. Empty: that
+# command fails.
+PROMPTS_MCP_REDIS_URL = os.environ.get("PROMPTS_MCP_REDIS_URL", "").strip()
+
 OIDC_REQUIRED = os.environ.get("KIK_REQUIRE_OIDC", "").strip().lower() in (
     "1",
     "true",

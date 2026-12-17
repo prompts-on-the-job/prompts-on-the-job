@@ -121,6 +121,11 @@ is the address of the `embeddings` image; without it a search looks at the
 words only. Run `update_embeddings --only-missing` after a deployment and
 regularly after that.
 
+The MCP server counts the prompts it returns in Redis.
+`sync_mcp_accesses` adds those counts to the prompts; run it regularly, with
+`PROMPTS_MCP_REDIS_URL` set to the address of that Redis. Without it the
+command fails.
+
 `KIK_OIDC_CREATE_HUBS=no` stops a sign-in from creating a hub: hubs then come
 only from the municipality list (`potj_hubs_sync`, in this project:
 [`potj/hubs.py`](potj/hubs.py)). Probes: `GET /livez` is liveness (the process
