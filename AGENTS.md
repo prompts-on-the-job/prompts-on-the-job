@@ -48,7 +48,7 @@ changing the kik-os rev, keep `override-dependencies` in step with it. Run
 - Do not edit `CHANGELOG.md`, `.release-please-manifest.json` or the version in
   `pyproject.toml` and `uv.lock`; release-please maintains them.
 - A merged release pull request tags `vX.Y.Z` and publishes the `server` and
-  `assets` images to `ghcr.io/simplonbv/prompts-on-the-job/`.
+  `assets` images to `ghcr.io/prompts-on-the-job/prompts-on-the-job/`.
 
 ## GitHub Actions
 

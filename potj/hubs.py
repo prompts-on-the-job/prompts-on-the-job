@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: EUPL-1.2
 """Prompts on the Job's hubs kept as code: the municipality list of a
-deployment (simplonbv/potj-deploy) made into Kik-OS hubs, each with a schema
+deployment (prompts-on-the-job/potj-deploy) made into Kik-OS hubs, each with a schema
 of its own (``KIK_TENANCY=schemas``). Used by ``manage.py potj_hubs_sync``.
 
 Built on Kik-OS's own hub provisioning (``kik_os.project.hubs.provision``);
