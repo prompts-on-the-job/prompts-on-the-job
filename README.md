@@ -11,16 +11,13 @@ repositories together:
 | **Prompts**, the app | [cornae/kik-prompts](https://github.com/cornae/kik-prompts), a package that registers itself with Kik-OS |
 | **OIDC**, the app | [simplonbv/kik-oidc](https://github.com/simplonbv/kik-oidc), a package that implements OIDC for Kik-OS |
 
-No Kikaron: the image installs these three packages and nothing else.
+The image installs these packages and nothing else.
 Which version of each goes in is pinned in [`pyproject.toml`](pyproject.toml).
 
 ## What is here
 
 - [`theme/vng/`](theme/vng/style/all.css) — the VNG theme: custom properties
   only, no selectors, linked between Kik-OS's stylesheet and its components.
-  It is the theme kik-os.cornae.com runs (Kikaron's `static/themes/vng-potj`),
-  kept level with `tools/sync-theme-from-kikaron.sh`; which commit it came
-  from is in [`theme/vng/SYNC.md`](theme/vng/SYNC.md).
 - [`container/`](container/) — the image (`Containerfile`), what it does at start
   (`entrypoint.sh`: migrate, build the stylesheet, gather the static files,
   make the hub, its administrator and the language model; `k8s-setup` and
@@ -70,7 +67,7 @@ it is used in one build step and not kept in the image. It must read
 collaborator invitation for each first. They belong to a personal account,
 not an organisation, so a **fine-grained** token cannot reach them: use
 `gh auth token` (after `gh auth login`) or a classic token with the `repo`
-scope. Nothing else is fetched; Kikaron is not needed.
+scope. Nothing else is fetched.
 
 [traefik-tls]: https://doc.traefik.io/traefik/reference/install-configuration/tls/certificate-resolvers/acme/
 

@@ -12,8 +12,7 @@ here. Read the README first.
 - `tests/` — pytest; needs a Postgres server (`KIK_TEST_DATABASE_*`).
 - `container/` — `Containerfile` with the `server` and `assets` targets,
   `entrypoint.sh` and the nginx configuration.
-- `theme/vng/` — copied from Kikaron with `tools/sync-theme-from-kikaron.sh`;
-  do not edit it by hand.
+- `theme/vng/` — the VNG theme: custom properties only, no selectors.
 - `e2e/smoke_login.py` — the Compose sign-in check CI runs.
 - `doc/adr/` — architecture decision records; add new ones to `index.md`.
 
