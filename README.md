@@ -70,12 +70,13 @@ not an organisation, so a **fine-grained** token cannot reach them: use
 scope. Nothing else is fetched.
 
 [traefik-tls]: https://doc.traefik.io/traefik/reference/install-configuration/tls/certificate-resolvers/acme/
+[potj-deploy]: https://github.com/prompts-on-the-job/potj-deploy
 
 ## Kubernetes
 
 The Helm charts, the municipality list and the local cluster setup live in
-[prompts-on-the-job/potj-deploy](https://github.com/prompts-on-the-job/potj-deploy). This
-repository provides three images. From
+[prompts-on-the-job/potj-deploy][potj-deploy]. This repository provides three
+images. From
 [`container/Containerfile`](container/Containerfile):
 
 - target `server`: daphne on port 8000, as UID/GID 999, with
