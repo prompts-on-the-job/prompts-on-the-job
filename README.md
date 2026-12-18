@@ -9,7 +9,7 @@ repositories together:
 | **Kik-OS**, the platform | [cornae/kik-os](https://github.com/cornae/kik-os), installed as a package with its `project` extra: the installation's settings, sign-in, administration and first-run setup (`kik_os.project`) |
 | **Patterns**, the front end's bottom layer | [cornae/patterns](https://github.com/cornae/patterns) |
 | **Prompts**, the app | [cornae/kik-prompts](https://github.com/cornae/kik-prompts), a package that registers itself with Kik-OS |
-| **OIDC**, the app | [simplonbv/kik-oidc](https://github.com/simplonbv/kik-oidc), a package that implements OIDC for Kik-OS |
+| **OIDC**, the app | [prompts-on-the-job/kik-oidc](https://github.com/prompts-on-the-job/kik-oidc), a package that implements OIDC for Kik-OS |
 
 The image installs these packages and nothing else.
 Which version of each goes in is pinned in [`pyproject.toml`](pyproject.toml).
@@ -70,12 +70,13 @@ not an organisation, so a **fine-grained** token cannot reach them: use
 scope. Nothing else is fetched.
 
 [traefik-tls]: https://doc.traefik.io/traefik/reference/install-configuration/tls/certificate-resolvers/acme/
+[potj-deploy]: https://github.com/prompts-on-the-job/potj-deploy
 
 ## Kubernetes
 
 The Helm charts, the municipality list and the local cluster setup live in
-[simplonbv/potj-deploy](https://github.com/simplonbv/potj-deploy). This
-repository provides three images. From
+[prompts-on-the-job/potj-deploy][potj-deploy]. This repository provides three
+images. From
 [`container/Containerfile`](container/Containerfile):
 
 - target `server`: daphne on port 8000, as UID/GID 999, with
@@ -92,7 +93,7 @@ From [`container/embeddings/`](container/embeddings/Containerfile), on its own:
   volume.
 
 Every release publishes them, for linux/amd64 only, as
-`ghcr.io/simplonbv/prompts-on-the-job/server`, `…/assets` and
+`ghcr.io/prompts-on-the-job/prompts-on-the-job/server`, `…/assets` and
 `…/embeddings`, tagged with the version
 (`0.2.0`), its major and minor version (`0.2`) and `latest`.
 
@@ -108,7 +109,7 @@ The entrypoint knows these commands besides `setup` (compose) and `web`:
   applying them (`potj_hubs_check`), as `potj_hubs_sync` would before it
   changes anything; without a file it reads standard input. It needs no
   database or secret key, so CI can run
-  `docker run --rm -i ghcr.io/simplonbv/prompts-on-the-job/server
+  `docker run --rm -i ghcr.io/prompts-on-the-job/prompts-on-the-job/server
   check-municipalities < municipalities.yaml`.
 - anything else: `django-admin` with those arguments.
 
