@@ -7,8 +7,7 @@
  * use. Installed into the image as static/themes/vng-potj/ and set as the
  * hub's only theme by docker/entrypoint.sh (extra_themes, themes_exclusive).
  *
- * Colours: VNG's 2025 brandguide, as kikaron's own VNG theme
- * (static/themes/vng) has it — Donkerblauw #143462 as the brand and as
+ * Colours: VNG's 2025 brandguide — Donkerblauw #143462 as the brand and as
  * Prompts' app colour (--app-colour-prompts; every shade of it derives from
  * that token), the guide's colours for the three phases.
  * Where white text stands on a colour, the colour is darkened with its
