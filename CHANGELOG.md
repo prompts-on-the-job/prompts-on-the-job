@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.13.0](https://github.com/prompts-on-the-job/prompts-on-the-job/compare/v0.12.1...v0.13.0) (2026-12-19)
+
+
+### Features
+
+* assign administrators from the municipality list ([#78](https://github.com/prompts-on-the-job/prompts-on-the-job/issues/78)) ([21b6a29](https://github.com/prompts-on-the-job/prompts-on-the-job/commit/21b6a2990de415faced33ef75b90ef05ec47b0c4))
+
 ## [0.12.1](https://github.com/prompts-on-the-job/prompts-on-the-job/compare/v0.12.0...v0.12.1) (2026-12-17)
 
 
