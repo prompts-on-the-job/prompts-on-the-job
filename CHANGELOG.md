@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.14.1](https://github.com/prompts-on-the-job/prompts-on-the-job/compare/v0.14.0...v0.14.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* Upgrade kik-prompts to 0.8.8, so setup names tags again ([#82](https://github.com/prompts-on-the-job/prompts-on-the-job/issues/82)) ([de4de2f](https://github.com/prompts-on-the-job/prompts-on-the-job/commit/de4de2f930076da4795a6922a82dc07210917034))
+
 ## [0.14.0](https://github.com/prompts-on-the-job/prompts-on-the-job/compare/v0.13.0...v0.14.0) (2026-12-19)
 
 
