@@ -37,6 +37,8 @@ class HubConfig:
     slug: str
     name: str
     active: bool = True
+    #: The domains (lower case) of its people's e-mail addresses.
+    email_domains: tuple[str, ...] = ()
     #: E-mail addresses (lower case) of its first administrators.
     administrators: tuple[str, ...] = ()
 
@@ -46,11 +48,21 @@ class HubConfig:
         return tenancy.Schemas.PREFIX + self.slug.replace("-", "_")
 
 
+def _texts(entry, key, where):
+    """The list of texts *key* of *entry*, in lower case; none when absent."""
+    value = entry.get(key)
+    if value is None:
+        return ()
+    if not isinstance(value, list) or not all(isinstance(text, str) for text in value):
+        raise HubListError(f'{where}: "{key}" must be a list of texts')
+    return tuple(text.strip().lower() for text in value)
+
+
 def parse_hub_list(text):
     """The municipality list (YAML, ``municipalities:``) as
     ``[HubConfig]``. Only the shape is checked here (a list of mappings, each
-    with a text ``slug`` and ``name``, a boolean ``active`` and a list of
-    texts ``administrators``); ``check_hub_list`` checks the values. Keys
+    with a text ``slug`` and ``name``, a boolean ``active`` and lists of
+    texts ``emailDomains`` and ``administrators``); ``check_hub_list`` checks the values. Keys
     this module does not use (the identity provider's) are ignored."""
     import yaml
 
@@ -80,21 +92,14 @@ def parse_hub_list(text):
             raise HubListError(
                 f'entry {number} ({slug}): "active" must be true or false'
             )
-        administrators = entry.get("administrators")
-        if administrators is None:
-            administrators = []
-        if not isinstance(administrators, list) or not all(
-            isinstance(email, str) for email in administrators
-        ):
-            raise HubListError(
-                f'entry {number} ({slug}): "administrators" must be a list of texts'
-            )
+        where = f"entry {number} ({slug})"
         found.append(
             HubConfig(
                 slug=slug,
                 name=name.strip(),
                 active=active,
-                administrators=tuple(email.strip().lower() for email in administrators),
+                email_domains=_texts(entry, "emailDomains", where),
+                administrators=_texts(entry, "administrators", where),
             )
         )
     return found
@@ -213,15 +218,27 @@ def _administrator_account(email):
     return user, True, None
 
 
-def assign_administrators(hub, emails, say):
-    """Give each of *emails* the admin role in *hub* when it has no
-    administrator: when it was just made, or never got one. A hub that has
-    one is left alone, so a role removed there is not given again; a listed
-    address that is no administrator of it is only logged as a warning, as is
-    one that cannot be used."""
+def assign_administrators(hub, entry, say):
+    """Give the administrators of *entry* (its ``HubConfig``) the admin role
+    in *hub* when it has no administrator: when it was just made, or never got
+    one. A hub that has one is left alone, so a role removed there is not
+    given again; a listed address that is no administrator of it is only
+    logged as a warning, as is one that cannot be used. An address outside the
+    entry's e-mail domains is skipped with a warning."""
     from django.db.models import Q
     from kik_os import people
 
+    emails = []
+    for email in entry.administrators:
+        if email.rpartition("@")[2] in entry.email_domains:
+            emails.append(email)
+        else:
+            logger.warning(
+                "%s is listed as administrator of the hub %s, but is not in one of "
+                "its e-mail domains: skipped.",
+                email,
+                hub.slug,
+            )
     membership = people.membership_model()
     rows = membership.objects.using(tenancy.CENTRAL).filter(
         **{membership.HUB_FIELD: hub}
@@ -321,7 +338,7 @@ def sync_hubs(entries, stdout=None):
                 hub.save(update_fields=changed)
                 say(f"Updated the hub {hub.slug} ({', '.join(changed)}).")
         for hub in model.objects.using(tenancy.CENTRAL).filter(slug__in=list(wanted)):
-            assign_administrators(hub, wanted[hub.slug].administrators, say)
+            assign_administrators(hub, wanted[hub.slug], say)
         gone = (
             model.objects.using(tenancy.CENTRAL)
             .exclude(slug__in=list(wanted))

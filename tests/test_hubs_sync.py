@@ -69,7 +69,7 @@ def _run(args, data_dir, env=None, stdin=None):
 
 def test_entries_with_defaults_unknown_keys_ignored():
     assert hubs.read_hub_list(LIST) == [
-        hubs.HubConfig("leiden", "Gemeente Leiden"),
+        hubs.HubConfig("leiden", "Gemeente Leiden", email_domains=("leiden.nl",)),
         hubs.HubConfig("den-haag", "Gemeente Den Haag"),
         hubs.HubConfig("utrecht", "Gemeente Utrecht", active=False),
     ]
@@ -128,6 +128,10 @@ def test_bad_slug(slug):
         (
             "municipalities: [{slug: a, administrators: [3]}]",
             '"administrators" must be a list',
+        ),
+        (
+            "municipalities: [{slug: a, emailDomains: a.nl}]",
+            '"emailDomains" must be a list',
         ),
         (
             "municipalities: [{slug: a, administrators: [x]}]",
@@ -289,10 +293,19 @@ class Installation:
         )
 
     def sync_administrators(self, **listed):
-        """Sync hubs with these administrators; what was said and logged."""
+        """Sync hubs with these administrators, whose domains are all the
+        hub's; what was said and logged."""
         entries = [
-            {"slug": slug, "administrators": emails} for slug, emails in listed.items()
+            {
+                "slug": slug,
+                "emailDomains": sorted({email.split("@")[1] for email in emails}),
+                "administrators": emails,
+            }
+            for slug, emails in listed.items()
         ]
+        return self.sync_entries(entries)
+
+    def sync_entries(self, entries):
         # JSON is YAML.
         (self.dir / "list.yaml").write_text(json.dumps({"municipalities": entries}))
         done = self.run("potj_hubs_sync", "--file", str(self.dir / "list.yaml"))
@@ -446,6 +459,31 @@ def test_administrators_of_a_new_hub(installation):
     assert "administers" not in out
     assert "administrator" not in log
     assert installation.members() == made
+
+
+def test_an_administrator_outside_the_email_domains_is_skipped(installation):
+    entry = {
+        "slug": "leiden",
+        "emailDomains": ["Leiden.nl"],
+        "administrators": ["jan@leiden.nl", "x@utrecht.nl", "y@sub.leiden.nl"],
+    }
+    other = {"slug": "utrecht", "administrators": ["u@utrecht.nl"]}
+    for _ in range(2):
+        _, log = installation.sync_entries([entry, other])
+        for email, hub in (
+            ("x@utrecht.nl", "leiden"),
+            ("y@sub.leiden.nl", "leiden"),
+            ("u@utrecht.nl", "utrecht"),
+        ):
+            assert (
+                f"{email} is listed as administrator of the hub {hub}, but is not "
+                "in one of its e-mail domains: skipped."
+            ) in log
+            assert log.count(email) == 1
+        assert installation.members() == [
+            ("leiden", "jan@leiden.nl", "admin", "accepted")
+        ]
+    assert installation.query("SELECT count(*) FROM auth_user") == [(1,)]
 
 
 def test_a_hub_with_an_administrator_is_left_alone(installation):

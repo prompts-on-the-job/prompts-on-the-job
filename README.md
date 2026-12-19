@@ -119,6 +119,7 @@ A municipality in the list can name its first administrators:
 municipalities:
   - slug: leiden
     name: Gemeente Leiden
+    emailDomains: [leiden.nl]
     administrators:
       - beheer@leiden.nl
 ```
@@ -127,8 +128,9 @@ municipalities:
 or when the hub has no administrator. An address without an account gets one
 without a usable password; kik-oidc links it at the first sign-in, when the
 identity provider sends that address as verified. No e-mail is sent. An
-address it cannot use, such as that of an account with a password, of one that
-signs in to another hub or of `KIK_ADMIN_EMAIL`, is skipped with a warning.
+address outside the `emailDomains`, or one it cannot use, such as that of an
+account with a password, of one that signs in to another hub or of
+`KIK_ADMIN_EMAIL`, is skipped with a warning.
 
 A hub that has an administrator is left alone: manage its administrators
 under Admin in the hub. A listed address that is not one of them, because the

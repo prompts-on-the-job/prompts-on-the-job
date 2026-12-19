@@ -10,14 +10,15 @@ The list (unknown keys, such as the identity provider's, are ignored)::
       - slug: leiden          # the hub's slug; schema org_leiden
         name: Gemeente Leiden
         active: true          # default true; false deactivates the hub
-        administrators:       # optional: e-mail addresses
+        emailDomains: [leiden.nl]
+        administrators:       # optional: addresses in those domains
           - beheer@leiden.nl
 
 The listed administrators get the hub's admin role when the hub is made, or
 when it has no administrator. An address without an account gets one without a
 usable password, which kik_oidc links at the first sign-in with that
-(verified) address; no e-mail is sent. An address that cannot be used is
-skipped with a warning. A hub that has an administrator is left alone: a
+(verified) address; no e-mail is sent. An address that cannot be used,
+or is in none of the ``emailDomains``, is skipped with a warning. A hub that has an administrator is left alone: a
 listed address that is not one of them only logs a warning.
 
 Needs ``KIK_TENANCY=schemas``. Missing hubs are made, names and active state
