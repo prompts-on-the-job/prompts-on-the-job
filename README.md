@@ -113,6 +113,28 @@ The entrypoint knows these commands besides `setup` (compose) and `web`:
   check-municipalities < municipalities.yaml`.
 - anything else: `django-admin` with those arguments.
 
+A municipality in the list can name its first administrators:
+
+```yaml
+municipalities:
+  - slug: leiden
+    name: Gemeente Leiden
+    administrators:
+      - beheer@leiden.nl
+```
+
+`potj_hubs_sync` gives these addresses the admin role when it makes the hub,
+or when the hub has no administrator. An address without an account gets one
+without a usable password; kik-oidc links it at the first sign-in, when the
+identity provider sends that address as verified. No e-mail is sent. An
+address it cannot use, such as that of an account with a password, of one that
+signs in to another hub or of `KIK_ADMIN_EMAIL`, is skipped with a warning.
+
+A hub that has an administrator is left alone: manage its administrators
+under Admin in the hub. A listed address that is not one of them, because the
+role was removed or the address was added to the list later, only logs a
+warning.
+
 The prompt search needs the `vector` extension (pgvector) in the database; a
 superuser must create it before the first migration. `PROMPTS_EMBEDDING_URL`
 is the address of the `embeddings` image; without it a search looks at the

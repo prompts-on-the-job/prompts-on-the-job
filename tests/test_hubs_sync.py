@@ -8,6 +8,7 @@ Postgres: set KIK_TEST_DATABASE_HOST (and _PORT, _USER, _PASSWORD; a role
 that may create databases and roles) and it runs against a database of its
 own."""
 
+import json
 import os
 import pathlib
 import subprocess
@@ -120,12 +121,63 @@ def test_bad_slug(slug):
         ('municipalities: [{slug: a, name: ""}]', '"name" must be'),
         ("municipalities: [{slug: a, name: 3}]", '"name" must be'),
         ("municipalities: [{slug: a", "not valid YAML"),
+        (
+            "municipalities: [{slug: a, administrators: x@a.nl}]",
+            '"administrators" must be a list',
+        ),
+        (
+            "municipalities: [{slug: a, administrators: [3]}]",
+            '"administrators" must be a list',
+        ),
+        (
+            "municipalities: [{slug: a, administrators: [x]}]",
+            "entry 1 (a): administrator 'x' is not a usable e-mail address",
+        ),
+        (
+            "municipalities: [{slug: a, administrators: [x@a.nl, X@a.nl]}]",
+            "entry 1 (a): administrator 'x@a.nl' is listed twice",
+        ),
     ],
 )
 def test_bad_list(text, words):
     with pytest.raises(hubs.HubListError) as caught:
         hubs.read_hub_list(text)
     assert words in str(caught.value)
+
+
+@pytest.mark.parametrize(
+    ("value", "found"),
+    [
+        ("", ()),
+        ("[]", ()),
+        ("[' Jan@Leiden.NL ', piet@leiden.nl]", ("jan@leiden.nl", "piet@leiden.nl")),
+    ],
+)
+def test_administrators(value, found):
+    (hub,) = hubs.read_hub_list(
+        f"municipalities: [{{slug: leiden, administrators: {value}}}]"
+    )
+    assert hub.administrators == found
+
+
+def test_administrator_of_two_hubs():
+    found = hubs.read_hub_list("""
+        municipalities:
+          - {slug: a, administrators: [x@a.nl]}
+          - {slug: b, administrators: [x@a.nl]}
+    """)
+    assert [hub.administrators for hub in found] == [("x@a.nl",)] * 2
+
+
+def test_every_administrator_problem():
+    # A valid address, but too long for a username.
+    long = "x@" + ".".join(["a" * 60] * 3) + ".nl"
+    with pytest.raises(hubs.HubListError) as caught:
+        hubs.read_hub_list(
+            f"municipalities: [{{slug: A, administrators: ['', x, {long}]}}]"
+        )
+    for words in ("'' is not", "'x' is not", f"'{long}' is not", "'A' is not"):
+        assert words in str(caught.value)
 
 
 def test_parse_then_check():
@@ -236,6 +288,39 @@ class Installation:
             "potj_hubs_sync", "--file", str(self.dir / "list.yaml"), *extra
         )
 
+    def sync_administrators(self, **listed):
+        """Sync hubs with these administrators; what was said and logged."""
+        entries = [
+            {"slug": slug, "administrators": emails} for slug, emails in listed.items()
+        ]
+        # JSON is YAML.
+        (self.dir / "list.yaml").write_text(json.dumps({"municipalities": entries}))
+        done = self.run("potj_hubs_sync", "--file", str(self.dir / "list.yaml"))
+        assert done.returncode == 0, done.stdout + done.stderr
+        return done.stdout, done.stderr
+
+    def execute(self, sql, params=None):
+        import psycopg
+
+        with psycopg.connect(dbname=self.name, **self.server) as conn:
+            conn.execute(sql, params)
+
+    def add_user(self, username, email, password="!unusable", active=True):
+        ((pk,),) = self.query(
+            "INSERT INTO auth_user (username, email, password, is_active, "
+            "is_superuser, is_staff, first_name, last_name, date_joined) "
+            "VALUES (%s, %s, %s, %s, false, false, '', '', now()) RETURNING id",
+            [username, email, password, active],
+        )
+        return pk
+
+    def members(self):
+        return self.query(
+            "SELECT h.slug, u.username, m.role, m.state FROM kik_people_membership m "
+            "JOIN kik_people_hub h ON h.id = m.hub_id "
+            "JOIN auth_user u ON u.id = m.user_id ORDER BY 1, 2"
+        )
+
     def query(self, sql, params=None):
         import psycopg
 
@@ -320,3 +405,203 @@ def test_a_bad_list_changes_nothing(installation):
     assert done.returncode != 0
     assert "'A' is not a usable hub slug" in done.stderr
     assert installation.hubs() == []
+
+
+# The administrators from the list ---------------------------------------------
+
+NOT_ONE = "{} is listed as administrator of the hub {}, but is not one."
+SKIPPED = "{} is not made administrator of the hub leiden: "
+
+
+def test_administrators_of_a_new_hub(installation):
+    out, log = installation.sync_administrators(
+        leiden=["Jan@leiden.nl", "piet@leiden.nl"], utrecht=["jan@leiden.nl"]
+    )
+    assert "Made an account for jan@leiden.nl" in out
+    assert "administrator" not in log
+    made = [
+        ("leiden", "jan@leiden.nl", "admin", "accepted"),
+        ("leiden", "piet@leiden.nl", "admin", "accepted"),
+        ("utrecht", "jan@leiden.nl", "admin", "accepted"),
+    ]
+    assert installation.members() == made
+    # As Kik-OS makes a waiting account; "!" is Django's unusable password.
+    accounts = installation.query(
+        "SELECT username, email, left(password, 1), is_active, is_staff, "
+        "is_superuser FROM auth_user ORDER BY username"
+    )
+    assert accounts == [
+        ("jan@leiden.nl", "jan@leiden.nl", "!", True, False, False),
+        ("piet@leiden.nl", "piet@leiden.nl", "!", True, False, False),
+    ]
+
+    # Again: nothing changes, nor when a sign-in changed an address.
+    installation.execute(
+        "UPDATE auth_user SET email = 'j.jansen@leiden.nl' "
+        "WHERE username = 'jan@leiden.nl'"
+    )
+    out, log = installation.sync_administrators(
+        leiden=["jan@leiden.nl", "piet@leiden.nl"], utrecht=["jan@leiden.nl"]
+    )
+    assert "administers" not in out
+    assert "administrator" not in log
+    assert installation.members() == made
+
+
+def test_a_hub_with_an_administrator_is_left_alone(installation):
+    listed = ["jan@leiden.nl", "piet@leiden.nl", "els@leiden.nl"]
+    installation.sync_administrators(leiden=listed)
+    installation.execute(
+        "UPDATE kik_people_membership SET role = 'member' WHERE user_id = "
+        "(SELECT id FROM auth_user WHERE username = 'piet@leiden.nl')"
+    )
+    installation.execute(
+        "DELETE FROM kik_people_membership WHERE user_id = "
+        "(SELECT id FROM auth_user WHERE username = 'els@leiden.nl')"
+    )
+    left = [
+        ("leiden", "jan@leiden.nl", "admin", "accepted"),
+        ("leiden", "piet@leiden.nl", "member", "accepted"),
+    ]
+    # Removed roles and an address listed later: a warning, no change.
+    out, log = installation.sync_administrators(leiden=[*listed, "new@leiden.nl"])
+    assert "administers" not in out
+    for name in ("piet", "els", "new"):
+        assert NOT_ONE.format(f"{name}@leiden.nl", "leiden") in log
+    assert "jan@leiden.nl" not in log
+    assert installation.members() == left
+    assert installation.query("SELECT count(*) FROM auth_user") == [(3,)]
+
+    # Off the list: nothing is revoked.
+    _, log = installation.sync_administrators(leiden=[])
+    assert "administrator" not in log
+    assert installation.members() == left
+
+
+def test_a_hub_without_an_administrator_gets_the_listed_ones(installation):
+    installation.sync_administrators(leiden=[], utrecht=["u@utrecht.nl"])
+    installation.sync_administrators(leiden=["jan@leiden.nl"], utrecht=["u@utrecht.nl"])
+    made = [
+        ("leiden", "jan@leiden.nl", "admin", "accepted"),
+        ("utrecht", "u@utrecht.nl", "admin", "accepted"),
+    ]
+    assert installation.members() == made
+    # An inactive administrator is none, another hub's does not count.
+    installation.execute(
+        "UPDATE kik_people_membership SET state = 'inactive' WHERE user_id = "
+        "(SELECT id FROM auth_user WHERE username = 'jan@leiden.nl')"
+    )
+    _, log = installation.sync_administrators(
+        leiden=["jan@leiden.nl", "piet@leiden.nl"], utrecht=["u@utrecht.nl"]
+    )
+    assert SKIPPED.format("jan@leiden.nl") + "its membership is inactive" in log
+    assert ("leiden", "piet@leiden.nl", "admin", "accepted") in installation.members()
+
+    # Nor is one whose account is deactivated.
+    installation.execute(
+        "UPDATE auth_user SET is_active = false WHERE username = 'piet@leiden.nl'"
+    )
+    _, log = installation.sync_administrators(
+        leiden=["piet@leiden.nl", "els@leiden.nl"], utrecht=["u@utrecht.nl"]
+    )
+    assert SKIPPED.format("piet@leiden.nl") + "an inactive account" in log
+    assert ("leiden", "els@leiden.nl", "admin", "accepted") in installation.members()
+
+
+def test_administrators_with_an_account(installation):
+    installation.sync_administrators(leiden=[])
+    installation.env["KIK_ADMIN_EMAIL"] = "Root@example.org"
+    states = {"member": "accepted", "pending": "pending", "former": "inactive"}
+    for name, state in states.items():
+        pk = installation.add_user(f"oidc-{name}", f"{name.capitalize()}@leiden.nl")
+        installation.execute(
+            "INSERT INTO kik_people_membership (role, state, joined_at, hub_id, "
+            "user_id) SELECT 'member', %s, now(), id, %s FROM kik_people_hub",
+            [state, pk],
+        )
+    installation.add_user("password", "password@leiden.nl", password="pbkdf2_sha256$x")
+    installation.add_user("twice-1", "twice@leiden.nl")
+    installation.add_user("twice-2", "Twice@leiden.nl")
+    installation.add_user("gone", "gone@leiden.nl", active=False)
+    installation.add_user("Moved@leiden.nl", "elsewhere@leiden.nl")
+    users = installation.query("SELECT count(*) FROM auth_user")
+
+    skipped = {
+        "pending@leiden.nl": "its membership is pending",
+        "former@leiden.nl": "its membership is inactive",
+        "password@leiden.nl": "its account has a password",
+        "twice@leiden.nl": "several accounts",
+        "gone@leiden.nl": "an inactive account",
+        "moved@leiden.nl": "an inactive account has this address, or another",
+        "root@example.org": "it is the installation's administrator",
+    }
+    _, log = installation.sync_administrators(leiden=["member@leiden.nl", *skipped])
+    for email, reason in skipped.items():
+        assert SKIPPED.format(email) + reason in log
+    assert installation.members() == [
+        ("leiden", "oidc-former", "member", "inactive"),
+        ("leiden", "oidc-member", "admin", "accepted"),
+        ("leiden", "oidc-pending", "member", "pending"),
+    ]
+    assert installation.query("SELECT count(*) FROM auth_user") == users
+
+    # The hub has an administrator now: what was skipped is not tried again.
+    installation.execute("DELETE FROM auth_user WHERE username = 'twice-2'")
+    members = installation.members()
+    _, log = installation.sync_administrators(leiden=["twice@leiden.nl"])
+    assert NOT_ONE.format("twice@leiden.nl", "leiden") in log
+    assert installation.members() == members
+
+
+SIGN_IN = """
+from kik_oidc.auth import SsoAuthenticationBackend
+from kik_os import people
+
+user = SsoAuthenticationBackend().authenticate(None, claims={
+    "iss": "https://login.example", "sub": "1", "email": "Jan@Leiden.nl",
+    "email_verified": True, "given_name": "Jan", "organization": "leiden",
+})
+print(user.username, user.ssoprofile.sub, people.is_admin(user, people.hub("leiden")))
+"""
+
+
+@pytest.fixture
+def oidc_installation(tmp_path):
+    """An installation with kik_oidc, whose hubs come only from the list."""
+    if not os.environ.get("KIK_TEST_DATABASE_HOST"):
+        pytest.skip("set KIK_TEST_DATABASE_HOST to run against Postgres")
+    found = Installation(tmp_path)
+    found.env.update(
+        KIK_REQUIRE_OIDC="yes",
+        KIK_OIDC_CREATE_HUBS="no",
+        KIK_OS_SECRET_KEY="test-only",
+        OIDC_ISSUER="https://login.example",
+        OIDC_CLIENT_ID="test",
+        OIDC_CLIENT_SECRET="test",
+    )
+    try:
+        found.manage("migrate", "-v0")
+        yield found
+    finally:
+        found.drop()
+
+
+def test_first_sign_in_links_the_administrator(oidc_installation):
+    installation = oidc_installation
+    installation.sync_administrators(leiden=["jan@leiden.nl"], utrecht=[])
+    assert "jan@leiden.nl 1 True" in installation.manage("shell", "-c", SIGN_IN)
+    assert installation.query("SELECT count(*) FROM auth_user") == [(1,)]
+
+    # A linked account is found by its address, even a superuser's, but one that
+    # signs in to another hub gets no role here.
+    installation.execute("UPDATE auth_user SET is_superuser = true")
+    installation.execute("DELETE FROM kik_people_membership")
+    _, log = installation.sync_administrators(
+        leiden=["jan@leiden.nl"], utrecht=["jan@leiden.nl"]
+    )
+    assert "administrator of the hub leiden" not in log
+    assert (
+        "jan@leiden.nl is not made administrator of the hub utrecht: "
+        "its account signs in to another hub"
+    ) in log
+    assert installation.members() == [("leiden", "jan@leiden.nl", "admin", "accepted")]
