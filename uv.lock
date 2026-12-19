@@ -574,8 +574,8 @@ project = [
 
 [[package]]
 name = "kik-prompts"
-version = "0.8.7"
-source = { git = "https://github.com/cornae/kik-prompts.git?tag=v0.8.7#dcd572e7a0c82fbb362ed29188820e2c3296723d" }
+version = "0.8.8"
+source = { git = "https://github.com/cornae/kik-prompts.git?tag=v0.8.8#c1eca7380e2487404e5c5360cb8603a382dc63d5" }
 dependencies = [
     { name = "kik-os", extra = ["django", "project"] },
     { name = "pgvector" },
@@ -817,7 +817,7 @@ dev = [
 requires-dist = [
     { name = "kik-oidc", specifier = "==0.5.1" },
     { name = "kik-os", extras = ["project"], git = "https://github.com/cornae/kik-os.git?tag=v0.68.1" },
-    { name = "kik-prompts", git = "https://github.com/cornae/kik-prompts.git?tag=v0.8.7" },
+    { name = "kik-prompts", git = "https://github.com/cornae/kik-prompts.git?tag=v0.8.8" },
     { name = "patterns", git = "https://github.com/cornae/patterns.git?rev=f72c783b391d65a4868ecaf92687175f1597fc59" },
     { name = "pyyaml", specifier = ">=6" },
 ]
