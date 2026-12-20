@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.15.0](https://github.com/prompts-on-the-job/prompts-on-the-job/compare/v0.14.1...v0.15.0) (2026-12-20)
+
+
+### Features
+
+* send metrics over OTLP; upgrade kik-os 0.70.0, kik-prompts 0.8.19 and patterns 0.3.145 ([#93](https://github.com/prompts-on-the-job/prompts-on-the-job/issues/93)) ([a570a6e](https://github.com/prompts-on-the-job/prompts-on-the-job/commit/a570a6e95bd0b2377331ab99d8fc98415809ac88))
+
 ## [0.14.1](https://github.com/prompts-on-the-job/prompts-on-the-job/compare/v0.14.0...v0.14.1) (2026-12-19)
 
 
