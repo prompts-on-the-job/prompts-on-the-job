@@ -39,6 +39,14 @@ Upstream versions are pinned in `[tool.uv.sources]` in `pyproject.toml`. When
 changing the kik-os rev, keep `override-dependencies` in step with it. Run
 `uv lock` after any change and commit `uv.lock`.
 
+## Metrics
+
+The metrics come from Kik-OS (`kik_os/telemetry.py`) and kik-prompts
+(embeddings); add new ones there. An attribute needs a small, fixed set of
+values: never SQL, an address with ids, a prompt id or text a person typed.
+Only counters have the hub (`kik_os.hub`): on a histogram it makes too many
+series. The dashboard and the collector are in potj-deploy.
+
 ## Commits and releases
 
 - Use [Conventional Commits](https://www.conventionalcommits.org/) for commit

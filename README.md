@@ -154,6 +154,25 @@ only from the municipality list (`potj_hubs_sync`, in this project:
 answers; no host check, sign-in or database), `GET /healthz` is readiness
 (it queries the database).
 
+## Metrics
+
+The web process can send metrics to an [OpenTelemetry][otel] collector, with
+OTLP over HTTP. It sends none until `OTEL_EXPORTER_OTLP_ENDPOINT` has the
+address of the collector, such as `http://collector:4318`. Also set
+`OTEL_SERVICE_NAME`, and with several processes a different
+`service.instance.id` for each in `OTEL_RESOURCE_ATTRIBUTES` (default: the
+host name).
+
+Measured are the latency and errors of pages, PostgreSQL, Redis, MCP servers,
+language models and the embeddings service. Those are for all hubs together.
+Per hub (`kik_os.hub`, the slug) it counts pages, calls of MCP tools and
+answers of language models, so the collector gets the slugs of the hubs.
+
+Management commands send nothing. The code is in Kik-OS (`kik_os/telemetry.py`
+and `kik_os/project/metrics.py`).
+
+[otel]: https://opentelemetry.io/
+
 ## Checks
 
 Run `prek run --all-files` (or `pre-commit run --all-files`) to lint Markdown
