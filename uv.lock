@@ -18,7 +18,7 @@ prompts = { timestamp = "0001-01-01T00:00:00Z", span = "PT1M" }
 uv-build = { timestamp = "0001-01-01T00:00:00Z", span = "PT1M" }
 
 [manifest]
-overrides = [{ name = "kik-os", extras = ["django", "metrics", "project"], git = "https://github.com/cornae/kik-os.git?tag=v0.70.0" }]
+overrides = [{ name = "kik-os", extras = ["django", "metrics", "project"], git = "https://github.com/cornae/kik-os.git?tag=v0.71.0" }]
 
 [[package]]
 name = "asgiref"
@@ -538,7 +538,7 @@ wheels = [
 
 [[package]]
 name = "kik-oidc"
-version = "0.5.1"
+version = "0.6.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "authlib" },
@@ -546,15 +546,15 @@ dependencies = [
     { name = "kik-os", extra = ["django", "metrics", "project"] },
     { name = "requests" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/41/5c/8461ebb5edd2615dd93cd7a70e62ddfda41dd8533ddd24e791fe20be3aee/kik_oidc-0.5.1.tar.gz", hash = "sha256:f82ddf5a79325d9343d7596c7a5d484d15d5c50ed062d5d520bcfac28977960b", size = 16884, upload-time = "2026-12-19T14:31:49.718Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/41/b9/76586375868ca89cb4039753bf421b6ba87a9bbfe9c9d9908972e2255c59/kik_oidc-0.6.0.tar.gz", hash = "sha256:1aa398beffb9fe507e2d2e5af4730579d4b02d2b2e9800bdbd2e49b28ea70d50", size = 20795, upload-time = "2026-12-21T15:10:03.095Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/cd/65/0e4ff613960dd5f1b95f687d719bd20294caaae92d7fa80d00325dfd8306/kik_oidc-0.5.1-py3-none-any.whl", hash = "sha256:e90b3dc351ac529950a2e9642c285de9a8c429ec566badeb84dbc71271461ba1", size = 22592, upload-time = "2026-12-19T14:31:48.627Z" },
+    { url = "https://files.pythonhosted.org/packages/6b/b7/e1bc3cbd588b7b438188d9e0a0b8c7ff0e0cf46b12afc718461134fc13f0/kik_oidc-0.6.0-py3-none-any.whl", hash = "sha256:9be4f52940f7148ce95c8ea1e42a5792c31006921f8842469f733ff3152f6dd0", size = 26886, upload-time = "2026-12-21T15:10:02.042Z" },
 ]
 
 [[package]]
 name = "kik-os"
-version = "0.70.0"
-source = { git = "https://github.com/cornae/kik-os.git?tag=v0.70.0#2e9cc8c507820c0acc5b5a92d490c93902f83441" }
+version = "0.71.0"
+source = { git = "https://github.com/cornae/kik-os.git?tag=v0.71.0#6af4e6eb62fc3d182d32505f6c7b17965cd2cf9e" }
 
 [package.optional-dependencies]
 django = [
@@ -595,8 +595,8 @@ project = [
 
 [[package]]
 name = "kik-prompts"
-version = "0.8.19"
-source = { git = "https://github.com/cornae/kik-prompts.git?tag=v0.8.19#507203f9dbf6f34f154bfcd7f0da588d9806620b" }
+version = "0.8.20"
+source = { git = "https://github.com/cornae/kik-prompts.git?tag=v0.8.20#a29ad5794146003f8ccd0667f66f97d39e3b38d3" }
 dependencies = [
     { name = "kik-os", extra = ["django", "metrics", "project"] },
     { name = "patterns" },
@@ -949,9 +949,9 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "kik-oidc", specifier = "==0.5.1" },
-    { name = "kik-os", extras = ["metrics", "project"], git = "https://github.com/cornae/kik-os.git?tag=v0.70.0" },
-    { name = "kik-prompts", git = "https://github.com/cornae/kik-prompts.git?tag=v0.8.19" },
+    { name = "kik-oidc", specifier = "==0.6.0" },
+    { name = "kik-os", extras = ["metrics", "project"], git = "https://github.com/cornae/kik-os.git?tag=v0.71.0" },
+    { name = "kik-prompts", git = "https://github.com/cornae/kik-prompts.git?tag=v0.8.20" },
     { name = "patterns", git = "https://github.com/cornae/patterns.git?tag=v0.3.145" },
     { name = "pyyaml", specifier = ">=6" },
 ]

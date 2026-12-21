@@ -6,7 +6,7 @@ readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
     "kik-os[metrics,project]",
-    "kik-oidc==0.5.1",
+    "kik-oidc==0.6.0",
     "kik-prompts",
     "patterns",
     # The municipality list (potj_hubs_sync).
@@ -25,13 +25,13 @@ exclude-newer-package = { "kik-os" = "1 minute", "kik-prompts" = "1 minute", "ki
 # kik-oidc pins its own (older) kik-os rev; use the one from the sources
 # below for everything. Keep this in step with the kik-os rev.
 override-dependencies = [
-    "kik-os[django,metrics,project] @ git+https://github.com/cornae/kik-os.git@v0.70.0",
+    "kik-os[django,metrics,project] @ git+https://github.com/cornae/kik-os.git@v0.71.0",
 ]
 
 [tool.uv.sources]
-kik-os = { git = "https://github.com/cornae/kik-os.git", tag = "v0.70.0" }
+kik-os = { git = "https://github.com/cornae/kik-os.git", tag = "v0.71.0" }
 patterns = { git = "https://github.com/cornae/patterns.git", tag = "v0.3.145" }
-kik-prompts = { git = "https://github.com/cornae/kik-prompts.git", tag = "v0.8.19" }
+kik-prompts = { git = "https://github.com/cornae/kik-prompts.git", tag = "v0.8.20" }
 
 #kik-os = { path = "../kik-os", editable = true }
 #kik-prompts = { path = "../kik-prompts", editable = true }
