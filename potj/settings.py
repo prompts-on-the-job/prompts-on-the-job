@@ -24,6 +24,22 @@ if _styles_dir := os.environ.get("KIK_STYLES_DIR", "").strip():
 # prompts/embeddings.py). Empty: a search looks at the words only.
 PROMPTS_EMBEDDING_URL = os.environ.get("PROMPTS_EMBEDDING_URL", "").strip()
 
+# How "do not reason" is spelled at OpenRouter. Kik-OS sends
+# reasoning_effort "none" to every endpoint but Hetzner, and OpenRouter refuses
+# it for a model that always reasons: GLM 5.3 Flash answered 400 "Reasoning is
+# mandatory for this endpoint and cannot be disabled" (2026-12-21), so every
+# Prompts AI call failed. "low" is accepted; what it reasons for depends on
+# the provider OpenRouter picks (0 to 98 tokens), so a call with a budget of
+# under ~100 tokens can still come back empty now and then.
+_llm = globals().get("KIK_OS_LLM") or {}
+KIK_OS_LLM = {
+    **_llm,
+    "NO_THINKING_EFFORT": {
+        **(_llm.get("NO_THINKING_EFFORT") or {}),
+        "openrouter.ai": "low",
+    },
+}
+
 # The Redis the MCP server (potj-mcp) counts prompt_get calls in;
 # sync_mcp_accesses (kik-prompts) adds those counts to the prompts. Empty: that
 # command fails.
