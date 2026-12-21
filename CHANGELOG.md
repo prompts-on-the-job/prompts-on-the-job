@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.16.0](https://github.com/prompts-on-the-job/prompts-on-the-job/compare/v0.15.0...v0.16.0) (2026-12-21)
+
+
+### Features
+
+* let the MCP server make prompts through /api/prompts/ ([#97](https://github.com/prompts-on-the-job/prompts-on-the-job/issues/97)) ([3f0f613](https://github.com/prompts-on-the-job/prompts-on-the-job/commit/3f0f61397106460f63aaf1467ac8c12b78ca8faf))
+
 ## [0.15.0](https://github.com/prompts-on-the-job/prompts-on-the-job/compare/v0.14.1...v0.15.0) (2026-12-20)
 
 
