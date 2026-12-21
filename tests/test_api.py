@@ -11,6 +11,7 @@ OIDC = {
     "OIDC_CLIENT_ID": "potj-web",
     "OIDC_CLIENT_SECRET": "secret",
     "KIK_OS_SECRET_KEY": "test-secret-key",
+    "OIDC_API_AUDIENCE": "potj-web-api",
 }
 
 POST = """

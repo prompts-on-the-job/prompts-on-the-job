@@ -86,9 +86,10 @@ if OIDC_REQUIRED:
     LOGIN_URL = "/oidc/login"
     # Agents make prompts through the MCP server, which forwards the user's
     # access token to /api/prompts/ (ADR-005). The token must be for this
-    # audience and carry the prompt:write scope.
+    # audience and carry the prompt:write scope. No default, as for the
+    # issuer: kik_oidc refuses an unset audience instead of guessing one.
     PROMPTS_API_AUTHENTICATE = "kik_oidc.bearer.authenticate"
-    OIDC_API_AUDIENCE = _env("OIDC_API_AUDIENCE", "potj-web-api")
+    OIDC_API_AUDIENCE = _env("OIDC_API_AUDIENCE")
     AUTHENTICATION_BACKENDS = [
         "kik_oidc.auth.SsoAuthenticationBackend",
         "django.contrib.auth.backends.ModelBackend",
