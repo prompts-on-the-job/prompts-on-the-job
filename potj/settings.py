@@ -58,8 +58,11 @@ if OIDC_REQUIRED:
 
     INSTALLED_APPS.append("kik_oidc")
     # Add to, never replace, what Kik-OS opens (its OPEN list has /healthz).
-    KIK_EXTRA_OPEN_PATHS = (*KIK_EXTRA_OPEN_PATHS, "/oidc")
-    KIK_CENTRAL_PATHS = ("/oidc/", "/logout/")
+    # /api/ authenticates each request with a bearer token, not a session
+    # (prompts.api, ADR-005): open to the sign-in gate, and outside any hub
+    # in the address (the token's organization names the hub).
+    KIK_EXTRA_OPEN_PATHS = (*KIK_EXTRA_OPEN_PATHS, "/oidc", "/api/")
+    KIK_CENTRAL_PATHS = ("/oidc/", "/logout/", "/api/")
     issuer = _env("OIDC_ISSUER")
     OIDC_RP_SCOPES = _env("OIDC_SCOPES", "openid email profile")
     AUTHLIB_OAUTH_CLIENTS = {
@@ -81,6 +84,11 @@ if OIDC_REQUIRED:
         },
     }
     LOGIN_URL = "/oidc/login"
+    # Agents make prompts through the MCP server, which forwards the user's
+    # access token to /api/prompts/ (ADR-005). The token must be for this
+    # audience and carry the prompt:write scope.
+    PROMPTS_API_AUTHENTICATE = "kik_oidc.bearer.authenticate"
+    OIDC_API_AUDIENCE = _env("OIDC_API_AUDIENCE", "potj-web-api")
     AUTHENTICATION_BACKENDS = [
         "kik_oidc.auth.SsoAuthenticationBackend",
         "django.contrib.auth.backends.ModelBackend",

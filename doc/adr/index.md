@@ -9,3 +9,4 @@ Job project.
 | [002](./002-mcp-service.md) | [Separate MCP service](./002-mcp-service.md) | in review |
 | [003](./003-prompt-search.md) | [Prompt search](./003-prompt-search.md) | draft |
 | [004](./004-mcp-user-tokens.md) | [MCP user tokens](./004-mcp-user-tokens.md) | in review |
+| [005](./005-mcp-prompt-creation.md) | [Creating prompts through MCP](./005-mcp-prompt-creation.md) | in review |
