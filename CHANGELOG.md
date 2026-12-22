@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.17.0](https://github.com/prompts-on-the-job/prompts-on-the-job/compare/v0.16.0...v0.17.0) (2026-12-22)
+
+
+### Features
+
+* upgrade kik-prompts to 0.8.21, with Open WebUI agents ([#99](https://github.com/prompts-on-the-job/prompts-on-the-job/issues/99)) ([99ae32b](https://github.com/prompts-on-the-job/prompts-on-the-job/commit/99ae32bf7b6afb14d4f4bea256f9afb27f87ba67))
+
 ## [0.16.0](https://github.com/prompts-on-the-job/prompts-on-the-job/compare/v0.15.0...v0.16.0) (2026-12-21)
 
 
