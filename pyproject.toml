@@ -24,13 +24,16 @@ exclude-newer = "7 days"
 exclude-newer-package = { "kik-os" = "1 minute", "kik-prompts" = "1 minute", "kik-oidc" = "1 minute", "prompts" = "1 minute", "uv-build" = "1 minute" }
 # kik-oidc pins its own (older) kik-os rev; use the one from the sources
 # below for everything. Keep this in step with the kik-os rev.
+# kik-prompts pins an older patterns; kik-os needs this one. Keep it in step
+# with the patterns tag below.
 override-dependencies = [
-    "kik-os[django,metrics,project] @ git+https://github.com/cornae/kik-os.git@v0.71.0",
+    "kik-os[django,metrics,project] @ git+https://github.com/cornae/kik-os.git@v0.73.4",
+    "patterns @ git+https://github.com/cornae/patterns.git@v0.3.183",
 ]
 
 [tool.uv.sources]
-kik-os = { git = "https://github.com/cornae/kik-os.git", tag = "v0.71.0" }
-patterns = { git = "https://github.com/cornae/patterns.git", tag = "v0.3.145" }
+kik-os = { git = "https://github.com/cornae/kik-os.git", tag = "v0.73.4" }
+patterns = { git = "https://github.com/cornae/patterns.git", tag = "v0.3.183" }
 kik-prompts = { git = "https://github.com/cornae/kik-prompts.git", tag = "v0.8.21" }
 
 #kik-os = { path = "../kik-os", editable = true }

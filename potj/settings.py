@@ -20,6 +20,9 @@ if _styles_dir := os.environ.get("KIK_STYLES_DIR", "").strip():
     ]
     KIK_OS_STYLES = {**KIK_OS_STYLES, "ROOT": _styles_dir}
 
+# The VNG theme until the owner chooses another (Configuration -> Settings).
+KIK_OS_INSTALLATION = {**KIK_OS_INSTALLATION, "THEME": "potj.themes.theme"}
+
 # The Text Embeddings Inference server behind the prompt search (kik-prompts,
 # prompts/embeddings.py). Empty: a search looks at the words only.
 PROMPTS_EMBEDDING_URL = os.environ.get("PROMPTS_EMBEDDING_URL", "").strip()
