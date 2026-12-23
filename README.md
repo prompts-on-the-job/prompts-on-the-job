@@ -18,6 +18,8 @@ Which version of each goes in is pinned in [`pyproject.toml`](pyproject.toml).
 
 - [`theme/vng/`](theme/vng/style/all.css) — the VNG theme: custom properties
   only, no selectors, linked between Kik-OS's stylesheet and its components.
+  It is used unless the owner chooses another theme in Configuration →
+  Settings.
 - [`container/`](container/) — the image (`Containerfile`), what it does at start
   (`entrypoint.sh`: migrate, build the stylesheet, gather the static files,
   make the hub, its administrator and the language model; `k8s-setup` and
