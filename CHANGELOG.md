@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.18.0](https://github.com/prompts-on-the-job/prompts-on-the-job/compare/v0.17.0...v0.18.0) (2026-12-23)
+
+
+### Features
+
+* update to kik-os 0.73.4 and kik-prompts 0.8.22 ([#102](https://github.com/prompts-on-the-job/prompts-on-the-job/issues/102)) ([1af95d5](https://github.com/prompts-on-the-job/prompts-on-the-job/commit/1af95d5bf2bcf229db61761556cb8f514d24d692))
+
 ## [0.17.0](https://github.com/prompts-on-the-job/prompts-on-the-job/compare/v0.16.0...v0.17.0) (2026-12-22)
 
 
