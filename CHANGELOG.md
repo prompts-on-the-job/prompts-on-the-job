@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.18.1](https://github.com/prompts-on-the-job/prompts-on-the-job/compare/v0.18.0...v0.18.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* keep the title a user gave a prompt ([#106](https://github.com/prompts-on-the-job/prompts-on-the-job/issues/106)) ([5ab7226](https://github.com/prompts-on-the-job/prompts-on-the-job/commit/5ab722623379cbfb5c5b9b5d823b30008a24fc0c))
+
 ## [0.18.0](https://github.com/prompts-on-the-job/prompts-on-the-job/compare/v0.17.0...v0.18.0) (2026-12-23)
 
 
