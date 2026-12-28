@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.14"
 resolution-markers = [
     "platform_python_implementation == 'PyPy'",
@@ -11,11 +11,11 @@ exclude-newer = "0001-01-01T00:00:00Z" # This has no effect and is included for 
 exclude-newer-span = "P7D"
 
 [options.exclude-newer-package]
-uv-build = { timestamp = "0001-01-01T00:00:00Z", span = "PT1M" }
-kik-os = { timestamp = "0001-01-01T00:00:00Z", span = "PT1M" }
-prompts = { timestamp = "0001-01-01T00:00:00Z", span = "PT1M" }
 kik-oidc = { timestamp = "0001-01-01T00:00:00Z", span = "PT1M" }
+kik-os = { timestamp = "0001-01-01T00:00:00Z", span = "PT1M" }
 kik-prompts = { timestamp = "0001-01-01T00:00:00Z", span = "PT1M" }
+prompts = { timestamp = "0001-01-01T00:00:00Z", span = "PT1M" }
+uv-build = { timestamp = "0001-01-01T00:00:00Z", span = "PT1M" }
 
 [manifest]
 overrides = [{ name = "kik-os", extras = ["django", "metrics", "project"], git = "https://github.com/cornae/kik-os.git?tag=v0.73.4" }]
