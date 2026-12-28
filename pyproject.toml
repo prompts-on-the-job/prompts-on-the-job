@@ -31,7 +31,7 @@ override-dependencies = [
 [tool.uv.sources]
 kik-os = { git = "https://github.com/cornae/kik-os.git", tag = "v0.73.4" }
 patterns = { git = "https://github.com/cornae/patterns.git", tag = "v0.3.183" }
-kik-prompts = { git = "https://github.com/cornae/kik-prompts.git", tag = "v0.8.22" }
+kik-prompts = { git = "https://github.com/cornae/kik-prompts.git", tag = "v0.8.23" }
 
 #kik-os = { path = "../kik-os", editable = true }
 #kik-prompts = { path = "../kik-prompts", editable = true }
