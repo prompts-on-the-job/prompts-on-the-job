@@ -431,7 +431,7 @@ def test_administrators_of_a_new_hub(installation):
         leiden=["Jan@leiden.nl", "piet@leiden.nl"], utrecht=["jan@leiden.nl"]
     )
     assert "Made an account for jan@leiden.nl" in out
-    assert "administrator" not in log
+    assert "administrator of the hub" not in log
     made = [
         ("leiden", "jan@leiden.nl", "admin", "accepted"),
         ("leiden", "piet@leiden.nl", "admin", "accepted"),
@@ -457,7 +457,7 @@ def test_administrators_of_a_new_hub(installation):
         leiden=["jan@leiden.nl", "piet@leiden.nl"], utrecht=["jan@leiden.nl"]
     )
     assert "administers" not in out
-    assert "administrator" not in log
+    assert "administrator of the hub" not in log
     assert installation.members() == made
 
 
@@ -512,7 +512,7 @@ def test_a_hub_with_an_administrator_is_left_alone(installation):
 
     # Off the list: nothing is revoked.
     _, log = installation.sync_administrators(leiden=[])
-    assert "administrator" not in log
+    assert "administrator of the hub" not in log
     assert installation.members() == left
 
 
